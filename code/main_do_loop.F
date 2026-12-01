@@ -192,9 +192,15 @@ CEOP
         IF (debugMode) CALL DEBUG_CALL('FORWARD_STEP',myThid)
 #endif
 
+#ifdef TAPENADE_CHECKPOINT_FORWARD_STEP        
+C$AD CHECKPOINT-START        
+#endif 
         CALL TIMER_START('FORWARD_STEP        [MAIN_DO_LOOP]',myThid)
         CALL FORWARD_STEP( iloop, myTime, myIter, myThid )
         CALL TIMER_STOP ('FORWARD_STEP        [MAIN_DO_LOOP]',myThid)
+#ifdef TAPENADE_CHECKPOINT_FORWARD_STEP        
+C$AD CHECKPOINT-END        
+#endif        
 
 #ifdef ALLOW_DEBUG
       IF (debugMode) CALL DEBUG_LEAVE('MAIN_DO_LOOP',myThid)
