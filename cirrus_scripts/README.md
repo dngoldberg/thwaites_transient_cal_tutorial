@@ -12,4 +12,5 @@ BUILD EXPERIMENT:
 RUN EXPERIMENT:
 - make sure number of cores in `run_ad.slurm` is correct
 - adapt path to petsc library in `run_ad.slurm` as needed
+- make sure your $HECACC environment variable is set to `n02-BISTO` (happens when you source the `mit_archer.sh` file) -- or just replace in `submit_ad.sh` with the actual text
 - Run with `bash submit_ad.sh` with single command line argument `tap`.
